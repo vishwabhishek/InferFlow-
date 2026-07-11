@@ -251,4 +251,8 @@ Below are the average latency, token savings, and cost-reduction metrics compile
 
 ---
 
+## 🛡️ Credits
+
+Built and optimized in partnership with **Antigravity**, a powerful agentic AI coding assistant developed by the Google DeepMind team.
+
 
