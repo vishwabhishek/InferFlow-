@@ -56,7 +56,7 @@ flowchart TD
     YieldCached --> Stats
 ```
 
-*For an interactive editable version of this architecture, open the [architecture.drawio](./architecture.drawio) file in Draw.io.*
+
 
 ### 🛠️ Hardware & Cloud Integration Stack
 
