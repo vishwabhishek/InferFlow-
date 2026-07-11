@@ -98,5 +98,59 @@
     <mxCell id="e_fastlocal_db" edge="1" parent="1" source="execlocal" target="db" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;">
       <mxGeometry relative="1" as="geometry" />
     </mxCell>
+    <mxCell id="t1_input" value="&lt;b&gt;Input Dataset&lt;/b&gt;&lt;br&gt;(/input/tasks.json)" style="shape=mxgraph.flowchart.document;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;html=1;" vertex="1" parent="1">
+      <mxGeometry x="630" y="40" width="140" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="t1_agent" value="&lt;b&gt;Track 1 Batch Agent&lt;/b&gt;&lt;br&gt;(submission_agent.py)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;html=1;" vertex="1" parent="1">
+      <mxGeometry x="630" y="160" width="140" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="t1_classifier" value="&lt;b&gt;Local Task Classifier&lt;/b&gt;&lt;br&gt;(Category Regex Rules)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;html=1;" vertex="1" parent="1">
+      <mxGeometry x="630" y="260" width="140" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="t1_cat_decision" value="Is NER Task?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;html=1;" vertex="1" parent="1">
+      <mxGeometry x="630" y="360" width="140" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="t1_spacy" value="&lt;b&gt;Local NER Pipeline&lt;/b&gt;&lt;br&gt;(spaCy CPU Model)&lt;br&gt;[0 Tokens]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;html=1;" vertex="1" parent="1">
+      <mxGeometry x="540" y="480" width="140" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="t1_model_select" value="&lt;b&gt;Dynamic Model Selector&lt;/b&gt;&lt;br&gt;(Cheapest Allowed Model)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;html=1;" vertex="1" parent="1">
+      <mxGeometry x="720" y="480" width="140" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="t1_fireworks" value="&lt;b&gt;Fireworks AI API&lt;/b&gt;&lt;br&gt;(Chat Completions with&lt;br&gt;Strict Token Ceiling)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;html=1;" vertex="1" parent="1">
+      <mxGeometry x="720" y="590" width="140" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="t1_post_process" value="&lt;b&gt;Post-Processor&lt;/b&gt;&lt;br&gt;(Entity Label Corrections)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#b85450;html=1;" vertex="1" parent="1">
+      <mxGeometry x="630" y="700" width="140" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="t1_output" value="&lt;b&gt;Output Results&lt;/b&gt;&lt;br&gt;(/output/results.json)" style="shape=mxgraph.flowchart.document;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;html=1;" vertex="1" parent="1">
+      <mxGeometry x="630" y="800" width="140" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="e_t1_input_agent" edge="1" parent="1" source="t1_input" target="t1_agent" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e_t1_agent_classifier" edge="1" parent="1" source="t1_agent" target="t1_classifier" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e_t1_classifier_decision" edge="1" parent="1" source="t1_classifier" target="t1_cat_decision" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e_t1_decision_spacy" value="Yes" edge="1" parent="1" source="t1_cat_decision" target="t1_spacy" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e_t1_decision_select" value="No" edge="1" parent="1" source="t1_cat_decision" target="t1_model_select" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e_t1_select_fireworks" edge="1" parent="1" source="t1_model_select" target="t1_fireworks" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e_t1_spacy_post" edge="1" parent="1" source="t1_spacy" target="t1_post_process" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e_t1_fireworks_post" edge="1" parent="1" source="t1_fireworks" target="t1_post_process" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e_t1_post_output" edge="1" parent="1" source="t1_post_process" target="t1_output" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
   </root>
 </mxGraphModel>
