@@ -217,6 +217,4 @@ Below are the average latency, token savings, and cost-reduction metrics compile
 
 ---
 
-## 🛡️ License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
