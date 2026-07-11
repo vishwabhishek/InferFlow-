@@ -161,6 +161,40 @@ You can build and run the entire application using Docker:
 
 ---
 
+## 🎯 Track 1: General-Purpose AI Agent (Batch Runner)
+
+For Track 1 evaluation, we provide a containerized batch runner (`submission_agent.py`) configured to process natural language tasks across all eight capability domains while maximizing efficiency and minimizing Fireworks API credit usage.
+
+### ⚙️ How it Optimizes Spend
+1. **Local CPU NER Processing**: Tasks classified under the `ner` category are intercepted and executed locally inside the Docker container using a pre-downloaded **spaCy English NER model (`en_core_web_sm`)**, costing **0 Fireworks API tokens**. It includes label correction rules for common tech terms.
+2. **Dynamic Model Routing**: Inspects the `ALLOWED_MODELS` string provided by the sandbox environment at runtime and dynamically selects the smallest/cheapest model available (e.g. prioritizing `8b`, `3b`, or `mini` variants).
+3. **Response Conciseness**: Uses category-specific system prompts instructing the model to provide extremely concise replies with strictly controlled token limits (ranging from 150 to 600 max tokens) to prevent unnecessary billing.
+
+### 📥 Run Instructions
+To verify the Track 1 container in the sandbox environment:
+
+1. **Build the Track 1 evaluation image**:
+   ```bash
+   docker build -t inferflow-track1 .
+   ```
+
+2. **Execute the batch runner inside the Docker container**:
+   Mount your local `/input` directory (containing `tasks.json`) and `/output` directory, then run the container with environment configurations:
+   ```bash
+   docker run --rm \
+     -v /path/to/local/input:/input \
+     -v /path/to/local/output:/output \
+     -e FIREWORKS_API_KEY="your_api_key_here" \
+     -e FIREWORKS_BASE_URL="https://api.fireworks.ai/inference/v1" \
+     -e ALLOWED_MODELS="accounts/fireworks/models/llama-v3p1-8b-instruct" \
+     inferflow-track1
+   ```
+
+3. **Verify results**:
+   The agent will classify each task, output execution logs, and write the predictions in a schema-compliant format directly to `/output/results.json`.
+
+---
+
 ## 🧪 Verification & Testing
 
 ### 1. Running Unit Tests
