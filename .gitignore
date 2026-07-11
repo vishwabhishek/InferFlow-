@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+ENV/
+env/
+
+# Environments & Keys
+.env
+.env.*
+!.env.example
+
+# Database & Logs
+*.db
+*.sqlite3
+*.log
+*.pid
+.settings.json
+
+# Node & Next.js
+node_modules/
+.next/
+out/
+build/
+.tsccheck/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# OS Files
+.DS_Store
+Thumbs.db

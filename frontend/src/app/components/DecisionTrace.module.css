@@ -1,0 +1,167 @@
+.traceCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  height: 520px;
+  overflow-y: auto;
+}
+
+.traceHeader {
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.traceTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.activeIndicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--accent-cyan);
+  font-weight: 500;
+}
+
+.emptyState {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--text-dark);
+  padding: 40px 20px;
+}
+
+.emptyIcon {
+  font-size: 40px;
+  margin-bottom: 12px;
+  opacity: 0.3;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  padding-left: 20px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.timelineActive::before {
+  background: linear-gradient(180deg, var(--success) 0%, var(--primary) 50%, var(--accent-cyan) 100%);
+}
+
+.stepNode {
+  position: relative;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.stepDot {
+  position: absolute;
+  left: -20px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--text-dark);
+  border: 2.5px solid var(--bg-app);
+  z-index: 2;
+  transition: all 0.2s ease;
+}
+
+.stepDotActive {
+  background: var(--accent-cyan);
+  box-shadow: 0 0 8px var(--accent-cyan);
+}
+
+.stepDotSuccess {
+  background: var(--success);
+  box-shadow: 0 0 8px var(--success);
+}
+
+.stepDotWarning {
+  background: var(--warning);
+  box-shadow: 0 0 8px var(--warning);
+}
+
+.stepDotCritical {
+  background: var(--danger);
+  box-shadow: 0 0 8px var(--danger);
+}
+
+.stepHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.stepTitle {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.stepStatus {
+  font-size: 11px;
+}
+
+.stepDetails {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.4;
+  background: rgba(255, 255, 255, 0.015);
+  border-radius: 6px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.mathCard {
+  margin-top: 12px;
+  background: rgba(99, 102, 241, 0.04);
+  border: 1px solid rgba(99, 102, 241, 0.12);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.mathTitle {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.mathFormula {
+  font-family: var(--font-code);
+  font-size: 12px;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.mathExplain {
+  font-size: 11px;
+  color: var(--text-muted);
+}
