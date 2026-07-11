@@ -34,3 +34,7 @@ yarn-error.log*
 # OS Files
 .DS_Store
 Thumbs.db
+
+# Hackathon Input/Output Test Directories
+input/
+output/
