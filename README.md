@@ -165,6 +165,23 @@ You can build and run the entire application using Docker:
 
 For Track 1 evaluation, we provide a containerized batch runner (`submission_agent.py`) configured to process natural language tasks across all eight capability domains while maximizing efficiency and minimizing Fireworks API credit usage.
 
+```mermaid
+flowchart TD
+    Tasks[Input Dataset: /input/tasks.json] --> BatchAgent[Track 1 Batch Agent: submission_agent.py]
+    BatchAgent --> Classifier[Local Task Classifier]
+    Classifier --> IsNER{Is NER Task?}
+    
+    IsNER -->|Yes: 0 Tokens| LocalNER[Local NER Pipeline: spaCy CPU Model]
+    IsNER -->|No| ModelSelect[Dynamic Model Selector]
+    
+    ModelSelect -->|Cheapest Allowed Model| Fireworks[Fireworks AI API: Chat Completions]
+    
+    LocalNER --> PostProcess[Post-Processor: Entity Label Corrections]
+    Fireworks --> PostProcess
+    
+    PostProcess --> Results[Output Results: /output/results.json]
+```
+
 ### ⚙️ How it Optimizes Spend
 1. **Local CPU NER Processing**: Tasks classified under the `ner` category are intercepted and executed locally inside the Docker container using a pre-downloaded **spaCy English NER model (`en_core_web_sm`)**, costing **0 Fireworks API tokens**. It includes label correction rules for common tech terms.
 2. **Dynamic Model Routing**: Inspects the `ALLOWED_MODELS` string provided by the sandbox environment at runtime and dynamically selects the smallest/cheapest model available (e.g. prioritizing `8b`, `3b`, or `mini` variants).
